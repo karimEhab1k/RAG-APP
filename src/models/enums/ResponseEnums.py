@@ -5,3 +5,5 @@ class ResponseSignal(Enum):
     FILE_TYPE_NOT_SUPPORTED =  "The file type you uploaded is no supported."
     VALIDATION_SUCCESS = "The file Validated successfully."
     UPLOAD_SUCCESS = "The file uploaded successfully."
+    PROCESSING_SUCCESS = "processing_success"
+    PROCESSING_FAILED = "processing_failed"
