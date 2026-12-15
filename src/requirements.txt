@@ -13,3 +13,4 @@ opencv-python == 5.1.0.95
 docling-slim[format-markdown]
 langchain_community == 0.4.2
 motor == 3.4.0
+openai == 3.69.1
