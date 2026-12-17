@@ -14,3 +14,6 @@ docling-slim[format-markdown]
 langchain_community == 0.4.2
 motor == 3.4.0
 openai == 3.69.1
+cohere == 7.4.0
+qdrant-client == 1.20.1
+open-router == 1.3.316
