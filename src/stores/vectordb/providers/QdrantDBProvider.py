@@ -119,4 +119,5 @@ class QdrantDBProvider(VectorDBInterface):
         limit=limit,
         with_payload=True,
     ).points
+        print(results)
         return results

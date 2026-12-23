@@ -23,7 +23,7 @@ class ProcessController(BaseController):
         ext = self.get_file_extension(file_path)
 
         if ext in self.TEXT_EXTENSIONS:
-            return TextLoader(file_path, encoding="utf-8")
+            return TextLoader(file_path, encoding="utf-8-sig")
 
         if ext in self.DOCLING_EXTENSIONS:
             return DoclingLoader(file_path=file_path)
