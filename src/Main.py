@@ -31,7 +31,7 @@ async def lifespan(app: FastAPI):
         provider=settings.VECTOR_DB_BACKEND
     )
     app.vectordb_client.connect()
-    app.templage_parser = TemplateParser(
+    app.template_parser = TemplateParser(
         language = settings.PRIMARY_LANG,
         default_language = settings.DEFAULT_LANG
     )

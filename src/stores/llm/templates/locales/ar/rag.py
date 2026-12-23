@@ -17,11 +17,14 @@ system_prompt = Template("\n".join([
 
 
 ### المستند
-user_prompt = Template(
+document_prompt = Template(
     "\n".join([
         "المستند رقم: $doc_num",
         "المحتوى: $chunk_text",
     ])
+)
+user_prompt = Template(
+    "استفسار المستخدم: $user_query" 
 )
 
 

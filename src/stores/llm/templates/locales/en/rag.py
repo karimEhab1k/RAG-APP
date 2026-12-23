@@ -15,16 +15,20 @@ system_prompt = Template("\n".join([
 ]))
 
 
-user_prompt = Template(
+document_prompt = Template(
     "\n".join([
         "Document no: $doc_num",
         "content: $chunk_text"
     ])
 )
 
+user_prompt = Template(
+    "user query: $user_query" 
+)
+
 
 ### Footer
-footer_prompt = Template("\n".join([
+footer_prompt = Template("\n ".join([
     "Based only on the above documents, please generate an answer for the user.",
     "## Answer:",
 ]))

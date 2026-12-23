@@ -5,7 +5,7 @@ import logging
 
 class OpenRouterProvider(LLMInterface):
 
-    def __init__(self, api_key:str , default_input_max_characters: int = 1000 , 
+    def __init__(self, api_key:str , default_input_max_characters: int = 10000 , 
                     default_generation_max_output_tokens: int = 1000 ,default_generation_temperature:float = 0.1):
 
             self.api_key = api_key
@@ -31,33 +31,64 @@ class OpenRouterProvider(LLMInterface):
             self.emembedding_model_id = model_id
             self.embedding_size = embedding_size
 
-    def generate_text(self, prompt:str , max_output_tokens:int, temperature:float =None , chat_history:list = []):
+    def generate_text(self, prompt:dict = {} , max_output_tokens:int=5000, temperature:float =None , chat_history:dict = {}):
                 if not self.client:
                     self.logger.error("OpenRouter client was not set")
                     return None
                 if not self.generation_model_id:
                     self.logger.error("Generation model id was not set")
                     return None
-                max_output_token = max_output_token if max_output_token is not None else self.default_generation_max_output_tokens
+                max_output_tokens = max_output_tokens if max_output_tokens is not None else self.default_output_max_characters
                 temperature = temperature if temperature is not None else self.default_generation_temperature
 
+
+
+                # test_message = [
+                #       {"role":"system" , "content":"""
+                #             You are an assistant to generate a response for the user.,
+                #                 You will be provided by a set of docuemnts associated with the user's query.,
+                #                 You have to generate a response based on the documents provided.,
+                #                 Ignore the documents that are not relevant to the user's query.,
+                #                 You can applogize to the user if you are not able to generate a response.,
+                #                 You have to generate response in the same language as the user's query.,
+                #                 Be polite and respectful to the user.,
+                #                 Be precise and concise in your response. Avoid unnecessary information.,
+                #             """
+                #       },
+                #         {"role":"user" , "content":"""
+                #             document_numeber1 : When war broke out in the summer of 1914, many Europeans expected it to be short. Some soldiers marched off believing they would be home by Christmas. Instead, the conflict lasted more than four years, drew in countries from every inhabited continent, and killed millions. Known at the time as the Great War, the First World War destroyed empires, redrew maps, and left grievances that would help cause an even deadlier war a generation later.
+                #                 The roots of the conflict
+                #                 user query: when did the world war 1 start?
+                #                 ###answer  
+                #             """},
+                #      ]
+               
+                self.messages = []
+                self.messages.append(prompt)
+                self.messages.append(chat_history)
+
+           
                 #messages include chat history and the prompt
                 response = self.client.chat.send(
                     model = self.generation_model_id,
-                    messages = self.process_text(prompt),
+                    messages = self.messages,
                     temperature = temperature,
                     max_tokens = max_output_tokens        
                 )
 
-                if not response or not response.text:
-                    self.logger.error("Error while generating text with OpenRouter")
+                if not response or not response.choices:
                     return None
-                return response.text
+
+                message = response.choices[0].message
+                if not message or not message.content:
+                    return None
+
+                return message.content
 
     def embed_text(self, text:str , document_type: str = None):
           if not self.client:
                 self.logger.error("OpenRouter client was not set")
-                return None          
+                return None
           if not self.embedding_model_id:
                 self.logger.error("embedding model for OpenRouter is not set")
                 return None
@@ -71,8 +102,8 @@ class OpenRouterProvider(LLMInterface):
 
     def construct_prompt(self ,prompt:str , role:str):
         return {
-                "role":{role},
-                "content":{self.process_text(prompt)},
+                "role":role,
+                "content":prompt,
         }
 
     ##========================================

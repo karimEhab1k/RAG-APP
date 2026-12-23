@@ -40,7 +40,13 @@ class ProcessController(BaseController):
         if loader is None:
             return None
 
-        return loader.load()
+        try:
+            return loader.load()
+        except RuntimeError as e:
+            # Only retry text files that failed because of their encoding
+            if not isinstance(e.__cause__, UnicodeDecodeError):
+                raise
+            return TextLoader(file_path, encoding="cp1252").load()
 
     def process_file_content(self, file_docs: list , file_id:str , chunk_size:int=100 , overlap_size:int=20):
         text_splitter = RecursiveCharacterTextSplitter(

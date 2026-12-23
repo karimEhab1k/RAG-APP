@@ -102,25 +102,30 @@ class NLPController(BaseController):
             self.template_parser.get("rag" , "document_prompt",{
             
                                 "doc_num": idx+1,
-                                "chunk_text":doc.text
+                                "chunk_text":doc['payload']['text']
             
                             })
             for idx , doc in enumerate(retrieved_documents)
         ])
-        footer_prompt = self.template_parser.get("rag", "system_prompt")
 
-        chat_history = [
-            self.generation_client.construct_prompt(
+        footer_prompt = self.template_parser.get("rag", "footer_prompt")
+        user_prompt = self.template_parser.get("rag" , "user_prompt" , {"user_query":query})
+        chat_history = self.generation_client.construct_prompt(
                 prompt= system_prompt,
                 role = self.generation_client.enums.SYSTEM.value
             )
-        ]
 
-        full_prompt = "\n\n".join([ documents_prompt , footer_prompt])
+        prompt_body = "\n\n".join([ documents_prompt , footer_prompt ,user_prompt])
+
+        full_prompt = self.generation_client.construct_prompt(
+                prompt= prompt_body,
+                role = self.generation_client.enums.USER.value
+            )
+        
 
         answer = self.generation_client.generate_text(
             prompt = full_prompt,
-            chat_history = chat_history
+            chat_history = chat_history,
         )
 
         return answer , full_prompt , chat_history
