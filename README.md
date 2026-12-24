@@ -1,6 +1,5 @@
 # P-RAG
-
-P-RAG APP is a personal Retrieval-Augmented Generation (RAG) app. You upload your personal documents, ask any question in plain language, and the app searches your files for the most relevant passages and uses them to generate an accurate answer.
+This project is a personal Retrieval-Augmented Generation (RAG) app. You upload your personal documents, ask any question in plain language, and the app searches your files for the most relevant passages and uses them to generate an accurate answer.
 
 Ask questions about your own documents and get answers grounded in what you uploaded.
 
